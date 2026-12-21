@@ -27,14 +27,20 @@ describe('[TEST]: createDispatchMap', () => {
 
       constructor(readonly name: string) {}
     }
-  
+
     class ValidActionWithMultipleParameters {
       static readonly type = 'Valid Action';
 
       constructor(readonly name_1: string, readonly name_2: number) {}
     }
 
-    createDispatchMap({ action: ValidAction }); // $ExpectType { readonly action: (name: string) => Observable<void>; }
-    createDispatchMap({ action: ValidAction, action_2: ValidActionWithMultipleParameters }); // $ExpectType { readonly action: (name: string) => Observable<void>; readonly action_2: (name_1: string, name_2: number) => Observable<void>; }
+    createDispatchMap({ action: ValidAction }); // $ExpectType { readonly action: (name: string) => AsyncReturnType<void>; }
+    createDispatchMap({ action: ValidAction, action_2: ValidActionWithMultipleParameters }); // $ExpectType { readonly action: (name: string) => AsyncReturnType<void>; readonly action_2: (name_1: string, name_2: number) => AsyncReturnType<void>; }
+
+    const actions = createDispatchMap({ foo: ValidAction });
+    actions.foo('name'); // $ExpectType AsyncReturnType<void>
+
+    // AsyncReturnType extends Observable, so subscribe still type-checks.
+    actions.foo('name').subscribe();
   });
 });

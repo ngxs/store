@@ -75,12 +75,22 @@ class AppComponent {
 }
 ```
 
-The `actions` property will now be an object where the keys are the same keys, and the values are functions that accept the same arguments as action constructors and return observables (representing the dispatch result):
+The `actions` property will now be an object where the keys are the same keys, and the values are functions that accept the same arguments as action constructors. Each function returns the same value as the `dispatch()` utility: both an Observable and a PromiseLike, so callers can subscribe or `await` the dispatch result:
 
 ```html
 <button (click)="actions.reloadInvoiceLines(selectors.invoiceId())">
   Reload invoice lines
 </button>
+```
+
+```ts
+async reload() {
+  try {
+    await actions.reloadInvoiceLines(selectors.invoiceId());
+  } catch (err) {
+    // handle error
+  }
+}
 ```
 
 ### Using utilities with NgRx SignalStore
