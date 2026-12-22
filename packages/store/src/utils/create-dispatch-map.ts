@@ -1,6 +1,5 @@
-import type { Observable } from 'rxjs';
-
 import { dispatch } from './dispatch';
+import type { AsyncReturnType } from './dispatch';
 
 import { ActionDef } from '../actions/symbols';
 
@@ -16,7 +15,7 @@ export function createDispatchMap<T extends ActionMap>(actionMap: T) {
     // `type ActionMapReturnType<T extends ActionMap> = { ... }`, code editors
     // would display the return type simply as `ActionMapReturnType`, rather
     // than presenting it as an object with properties that correspond to
-    // functions returning observables.
-    readonly [K in keyof T]: (...args: ConstructorParameters<T[K]>) => Observable<void>;
+    // the mapped dispatch functions.
+    readonly [K in keyof T]: (...args: ConstructorParameters<T[K]>) => AsyncReturnType<void>;
   };
 }
