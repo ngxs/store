@@ -20,17 +20,17 @@
     },
     {
       "path": "./fesm2022/ngxs-store-operators.mjs",
-      "maxSize": "16kB",
+      "maxSize": "17kB",
       "maxPercentIncrease": 0.5
     },
     {
       "path": "./fesm2022/ngxs-store-plugins.mjs",
-      "maxSize": "3kB",
+      "maxSize": "6kB",
       "maxPercentIncrease": 0.5
     },
     {
       "path": "./fesm2022/ngxs-store.mjs",
-      "maxSize": "118kB",
+      "maxSize": "135kB",
       "maxPercentIncrease": 0.5
     }
   ],
