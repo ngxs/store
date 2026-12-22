@@ -167,8 +167,41 @@ jobs:
 # Workflow
 #
 workflows:
-  version: 2
+  version: 2.1
   build-workflow:
+    when: pipeline.git.branch == "master"
+    jobs:
+      # Run build for master branch only
+      - build:
+          context:
+            - protected-branches
+
+      - eslint:
+          context:
+            - protected-branches
+          requires:
+            - build
+
+      - unit_tests:
+          context:
+            - protected-branches
+          requires:
+            - build
+
+      - integration_ng22_tests:
+          context:
+            - protected-branches
+          requires:
+            - build
+
+      - integration_test_types:
+          context:
+            - protected-branches
+          requires:
+            - build
+
+  pr-workflow:
+    unless: pipeline.git.branch == "master"
     jobs:
       # Run build for all branches and tags
       - build:
@@ -183,18 +216,6 @@ workflows:
       - unit_tests:
           requires:
             - build
-
-      ### - integration_tests:
-      ###     requires:
-      ###       - build
-      ###
-      ### - e2e:
-      ###     requires:
-      ###       - integration_tests
-      ###
-      ### - integration_ssr_tests:
-      ###     requires:
-      ###       - build
 
       - integration_ng22_tests:
           requires:

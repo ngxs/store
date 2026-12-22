@@ -27,6 +27,7 @@ $ npm install @ngxs/store@dev
 - Fix(storage-plugin): Type `STORAGE_ENGINE` as nullable to match its runtime contract [#2481](https://github.com/ngxs/store/pull/2481)
 - Fix(storage-plugin): Guard against `localStorage`/`sessionStorage` being undefined [#2482](https://github.com/ngxs/store/pull/2482)
 - Fix(storage-plugin): Shallow-merge instead of replacing state on cross-tab sync with `keys: '*'` [#2497](https://github.com/ngxs/store/pull/2497)
+- Fix(ci): Revoked nx cloud token [#2518](https://github.com/ngxs/store/pull/2518)
 - Performance(store): Skip split/reduce for single-segment paths in `getValue`/`setValue` [#2467](https://github.com/ngxs/store/pull/2467)
 - Performance(store): Only attach `catchError` in `Store.select` when `suppressErrors` is enabled [#2472](https://github.com/ngxs/store/pull/2472)
 - Performance(store): Skip the plugin middleware machinery when no plugins are registered [#2498](https://github.com/ngxs/store/pull/2498)

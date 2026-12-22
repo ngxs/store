@@ -19,6 +19,7 @@ on:
 
 env:
   NODE_VERSION: 22.x
+  NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
 
 defaults:
   run:

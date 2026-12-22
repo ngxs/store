@@ -34,7 +34,7 @@
     "libsDir": "packages",
     "appsDir": "packages"
   },
-  "nxCloudAccessToken": "MWFlODQ3YjEtZGIzOC00OTJmLWE1NTYtMDcyZmNhYjU0NmU4fHJlYWQtd3JpdGU=",
+  "nxCloudId": "642a8d33fe2ac16f0f341a59",
   "parallel": 1,
   "useInferencePlugins": false,
   "defaultBase": "master",
